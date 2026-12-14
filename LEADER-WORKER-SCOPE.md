@@ -97,7 +97,7 @@
 ⛔ 拦下：`~/Developer/quant-agent` 属于 Mark（quant-agent），不是本会话的本家（assistant-agent）。
 正确通道：
   A 求助：agent_call name="Mark" dir="/Users/xhq/Developer/quant-agent"
-  B 提案：gh issue create -R xhqing/quant-agent
+  B 提案：gh issue create -R carboncmdr/quant-agent
   C 用户当轮授权：命令末尾加 # AI_AUTHORIZED_CROSS_PROJECT
 ```
 
