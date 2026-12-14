@@ -1,5 +1,11 @@
 # CHANGELOG
 
+### 变更（名册同步职责去掉 Host 列条目，2026-12-14）
+
+- **为什么改**：用户 2026-12-14 要求把 xhqing 名册的 `Host machine` 列删掉（全员同值、纯占版面），本项目 `AGENTS.md` 里「Host machine 列手工同步」这条职责随之失去对象。
+- **改了什么**：`AGENTS.md` 的名册同步职责删除该条；全局 `agents-registry.md` 宿主机归属段补记该列已删除，`patch/roster-sync/roster-sync-check.py` 解析从 4 列改为 3 列并去掉 `host` 字段。
+- **回归风险**：无——只删过时职责描述与脚本死字段；实测两份 README 仍与 registry 名册集合一致。
+
 ### 变更（移除销售流水线与 LegalAgent 相关表述，2026-12-10）
 
 - **为什么改**：用户 2026-12-10 决定把 LegalAgent（Justin）与数字产品销售流水线六个 agent（ProductStrategistAgent / ProductProducerAgent / SiteBuilderAgent / GrowthMarketerAgent / DigiVendAgent / DataAnalystAgent）全部从全局注册表移除，项目本体退役。
