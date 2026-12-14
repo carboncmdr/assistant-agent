@@ -37,6 +37,6 @@
 
 ## 版权与署名
 
-Copyright (c) 2026 xhqing and contributors，采用 [MIT 许可证](LICENSE.md)。
+Copyright (c) 2026 carboncmdr and contributors，采用 [MIT 许可证](LICENSE.md)。
 
-如果本项目对你有用，欢迎署名：保留版权声明，并注明来源 [assistant-agent](https://github.com/xhqing/assistant-agent)。
+如果本项目对你有用，欢迎署名：保留版权声明，并注明来源 [assistant-agent](https://github.com/carboncmdr/assistant-agent)。
