@@ -37,9 +37,11 @@
 
 **按 2026-11-08 用户修订的规则：本项目与子项目的 `AGENTS.md`、`.pi/` 完全独立、互不引用**——子项目的 `AGENTS.md` 是它自己的实体文件（本项目是什么 / 归 Kit 负责 / 会话角色边界 / 规则索引），`.pi/` 只放它自己的东西；本项目这边也只为 Kit 自己的需要维护规则与工具，不为了「让子项目继承」而维护共享资源。理由：跨仓库路径引用是隐式依赖（本项目改名、子项目单独 clone、换机器都会静默失效），而安全网全在全局 `~/.pi/agent/`、任何目录都会加载。旧做法（软链接 + `settings.json` 路径引用）已废止。
 
-**Leader / Worker 分工（2026-11-25 全局规则）**：角色只看两件事——cwd 所在项目 + 当前是否停在 main。**agentLeader** = Agent 项目主工作区的 main 分支（可管本项目 + 名下全部子项目的所有分支与 worktree）；**subLeader** = 子项目主工作区的 main 分支（只管子项目自身）；**Worker** = 任何项目的非 main 分支 worktree（只干当前 worktree 的活，不碰 local main、不建删 worktree、不合并 PR、不发版）。agentLeader 与 subLeader 都可以直接向用户汇报，取决于用户找的是哪个 Leader。`agent_call` / `agent_wake` 的 `dir` 允许四类目录（Agent 项目根 / Agent 项目 worktree / 已登记子项目根 / 子项目 worktree），按目标目录当前分支判角色，启动带 `-a`。子项目专属硬规则写进各自的 `.pi/APPEND_SYSTEM.md`。详见全局 `~/.pi/agent/AGENTS.md`「Leader / Worker 分工」与 `~/.pi/agent/docs/agents-registry.md` 第 5 条。
+**Leader / Worker 分工（2026-12-18 全局规则，取代 2026-11-25 版）**：角色只看两件事——cwd 所在项目 + 当前是否停在 main。**agentLeader** = Agent 项目主工作区的 main 分支（可管本项目 + 名下全部子项目的所有分支与 worktree）；**projLeader** = 子项目主工作区的 main 分支（旧名 subLeader，只管子项目自身）；**agentWorker** = Agent 项目非 main 分支 worktree；**projWorker** = 子项目非 main 分支 worktree（两种 Worker 都只干当前 worktree 的活，不碰 local main、不建删 worktree、不合并 PR、不发版）。agentLeader 与 projLeader 都可以直接向用户汇报，取决于用户找的是哪个 Leader。`agent_call` / `agent_wake` 的 `dir` 允许四类目录（Agent 项目根 / Agent 项目 worktree / 已登记子项目根 / 子项目 worktree），按目标目录当前分支判角色，启动带 `-a`。子项目专属硬规则写进各自的 `.pi/APPEND_SYSTEM.md`。详见全局 `~/.pi/agent/AGENTS.md`「Leader / Worker 分工」与 `~/.pi/agent/docs/agents-registry.md` 第 5 条。
 
-**谁可以写哪些项目（2026-11-25 按角色定权）**：写权由角色决定——agentLeader 可写自身 Agent 项目 + 名下全部子项目的分支 / worktree（main 只做 ff 同步）；subLeader 可写自身项目的分支 / worktree（main 只做 ff 同步）；Worker 只能写当前 worktree；别人的项目只读（要它们变就走求助其 Leader、或在对方仓库建 Issue）。更细的边界（Issue / PR 归属、跨项目三条合法通道、工具强制清单）见本仓库根 `LEADER-WORKER-SCOPE.md`（方案稿，角色定义已按 2026-11-25 更新）。
+**呼叫协议（2026-12-18 全局规则，工具强制）**：子项目会话按 `<项目名>-projLeader` / `<项目名>-projWorker` 命名，**不用负责人名字**（cmux 的会话叫 `cmux-projLeader`，不叫 `Atlas`）。**每个 agent 只能直接 call 自己负责的项目的 projWorker / projLeader**；其它 agent 负责的子项目一律不直接 contact——要它变就 call 它的负责人（该 Agent 的 agentLeader，在 Agent 项目根），说明要改什么，由负责人建 worktree 并派 `<项目名>-projWorker` 干活。违反时 `agent_call` / `agent_wake` 直接拒绝（按 dir 或对方会话 cwd 判归属，按 session-id 呼叫也绕不过）。
+
+**谁可以写哪些项目（2026-11-25 按角色定权）**：写权由角色决定——agentLeader 可写自身 Agent 项目 + 名下全部子项目的分支与 worktree（main 只做 ff 同步）；projLeader 可写自身项目的分支 / worktree（main 只做 ff 同步）；agentWorker / projWorker 只能写当前 worktree；别人的项目只读（要它们变就走求助其 Leader、或在对方仓库建 Issue）。更细的边界（Issue / PR 归属、跨项目三条合法通道、工具强制清单）见本仓库根 `LEADER-WORKER-SCOPE.md`（方案稿，角色定义已按 2026-12-18 更新）。
 
 ### 名册同步职责（2026-10-26 用户立、2026-10-31 修订，硬性规定 + 工具强制）
 
