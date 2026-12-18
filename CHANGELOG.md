@@ -1,5 +1,11 @@
 # CHANGELOG
 
+### 变更（角色更名与呼叫协议随全局规则更新，2026-12-18）
+
+- **为什么改**：用户 2026-12-18 重定义团队会话角色与呼叫协议：`subLeader` 更名为 `projLeader`，Worker 拆为 `agentWorker`（Agent 项目 worktree）/ `projWorker`（子项目 worktree）；子项目会话改用 `<项目名>-projLeader` / `<项目名>-projWorker` 命名（不用负责人名字）；**每个 agent 只能直接 call 自己负责的项目的 projWorker / projLeader**，其它 agent 负责的子项目一律先 call 它的负责人。
+- **改了什么**：① 本项目 `AGENTS.md`「Leader / Worker 分工」按新四角色重写，并新增「呼叫协议」一段（含跨 agent 子项目必须走负责人）；「谁可以写哪些项目」同步换名；② `LEADER-WORKER-SCOPE.md`（方案稿）全文换名、角色表拆出 agentWorker / projWorker，「给子项目派 Worker」一行收紧为「只限自己负责的项目」。
+- **回归风险**：低——纯文档变更，不涉代码与流水线；与全局 `~/.pi/agent/AGENTS.md`、`docs/agents-registry.md` 第 5 条、`docs/operations/collab.md` 同一口径（同日同批改完）。
+
 ### 变更（名册同步职责去掉 Host 列条目，2026-12-14）
 
 - **为什么改**：用户 2026-12-14 要求把 xhqing 名册的 `Host machine` 列删掉（全员同值、纯占版面），本项目 `AGENTS.md` 里「Host machine 列手工同步」这条职责随之失去对象。
