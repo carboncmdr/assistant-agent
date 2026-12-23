@@ -1,5 +1,11 @@
 # CHANGELOG
 
+### 变更（工作接单 / 求职分工移交 Gatsby，apply-agent 并入 social-agent，2026-12-23）
+
+- **为什么改**：用户 2026-12-23 裁定把 apply-agent（Hopkins）全部能力并入 social-agent（Gatsby），Hopkins 身份不再保留，social-agent 中文名改为「社交智能体」；全局 `agents-registry.md` 已同批改完。本项目 `AGENTS.md` 与双语 README 里「工作接单整体归 Hopkins（apply-agent）」的分工表述随之失效。
+- **改了什么**：① `AGENTS.md` 工作原则第一条与引语行括号注——`Hopkins（apply-agent）` → `Gatsby（social-agent，中文名「社交智能体」）`，注明 2026-12-23 起接管、原 apply-agent / Hopkins 已并入，并写清 `agent_call` 目录仍是 `~/Developer/social-agent`、会话名仍叫 Gatsby；② `README.md` / `README_cn.md` 的 Handoffs / 分工衔接条目同批改成 Gatsby。
+- **回归风险**：无——只改文档描述，不改工具、规则与代码。
+
 ### 变更（角色更名与呼叫协议随全局规则更新，2026-12-18）
 
 - **为什么改**：用户 2026-12-18 重定义团队会话角色与呼叫协议：`subLeader` 更名为 `projLeader`，Worker 拆为 `agentWorker`（Agent 项目 worktree）/ `projWorker`（子项目 worktree）；子项目会话改用 `<项目名>-projLeader` / `<项目名>-projWorker` 命名（不用负责人名字）；**每个 agent 只能直接 call 自己负责的项目的 projWorker / projLeader**，其它 agent 负责的子项目一律先 call 它的负责人。
