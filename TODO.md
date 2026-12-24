@@ -24,3 +24,7 @@
 
 - [ ] **T17** 给 pi 的渲染层提优化：`dist` 里 `stringWidth()` 对每一行文本无缓存地调 `Intl.Segmenter("en", {granularity:"grapheme"})` 逐字素簇算宽度（7912 项 WIDTHS 表逐个比对），中文/emoji 场景成本极高；两个空转样本的采样栈显示每帧整屏重算 + 大量 V8 对象分配 + GC 压力。优化方向：按行缓存宽度结果、内容未变则跳过重算，或用等价的高效宽字符查表替代 Segmenter。属 pi 上游性能问题，需在 pi 仓库提 issue / PR 而非本项目内改。（记录：2026-11-28 19:04）
 
+
+- [ ] **T18** 每月巡检时看一眼 tokenplus 上 `deepseek/deepseek-v4.1-flash-1017` 的三二折促销（2026-11-23 起、无到期日）是否还在：促销结束即把默认模型切到 `tokenplus/hy4.1-flash`（按 30 天真实用量折算，后者成本约为前者的 0.6 倍）；促销在则保持 1017 为默认。定价与评测结论见 `~/.pi/agent/skills/llm-escalation/references/providers-whitelist.md` 的 T6 定位说明。（记录：2026-12-24 14:35）
+
+- [ ] **T19** 盘出真正值得用 `deepseek-v4.1-flash-1214`（max 档）的调用场景，逐条用 `hy4.1-flash`（high 档）同题试跑对比，质量不掉才替换：换成 hy4.1 后这类用量约省 40%。注意 hy4.1 思考 token 波动大（同题 3.8k–14k，曾跑飞烧光输出预算），试跑时 max_tokens 给足并核对非空。（记录：2026-12-24 14:35）
