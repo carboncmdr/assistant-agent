@@ -28,7 +28,6 @@
 
 ## 内置能力
 
-- `language-partner` —— 找真人语言交换伙伴（语伴）：渠道选择、开场话术、安全注意
 - `termux-ssh` —— 通过 SSH 操作 Android 手机（Termux）：连手机、传与校验文件，以及踩坑清单（Termux 被冻结、手机 IP 会变、中文/空格路径、Android 沙箱限制）
 
 ## 约束

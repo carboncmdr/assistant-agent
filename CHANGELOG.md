@@ -1,5 +1,11 @@
 # CHANGELOG
 
+### 变更（卸载 language-partner skill，2026-12-24）
+
+- **为什么改**：用户 2026-12-24 要求卸载本项目自带的 `language-partner`（找语伴方案库）skill。
+- **改了什么**：删除 `.pi/skills/language-partner/`（含 `SKILL.md`）；`README.md` / `README_cn.md` 的 skills 清单同步移除该条（英文标题同步改为单数 `Built-in skill`）。
+- **回归风险**：无——不再加载该 skill，不影响其它 skill、规则与工具；历史 CHANGELOG 中的相关记录保留不动。
+
 ### 变更（工作接单 / 求职分工移交 Gatsby，apply-agent 并入 social-agent，2026-12-23）
 
 - **为什么改**：用户 2026-12-23 裁定把 apply-agent（Hopkins）全部能力并入 social-agent（Gatsby），Hopkins 身份不再保留，social-agent 中文名改为「社交智能体」；全局 `agents-registry.md` 已同批改完。本项目 `AGENTS.md` 与双语 README 里「工作接单整体归 Hopkins（apply-agent）」的分工表述随之失效。
