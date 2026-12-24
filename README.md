@@ -21,12 +21,16 @@
 The team's generalist — picks up and handles almost anything:
 
 - **General coordination.** Research, organizing information, drafting emails and copy, spreadsheets, format conversion, small scripts, reminders, and answers to all kinds of questions. Work that clearly belongs to a specialist agent is referred to that agent.
-- **Handoffs.** Work intake / job hunting — gig & job hunting, applications — belongs entirely to Gatsby (social-agent, whose Chinese name is 「社交智能体」; it absorbed apply-agent on 2026-12-23).
+- **Work intake / job hunting (since 2026-12-24).** Sourcing gigs and jobs (Eleduck / LinkedIn / Upwork / We Work Remotely, plus teaching posts that skip a written exam), application copy (proposals, résumés, openers), funnel tracking and win-loss attribution, rate and salary strategy. The whole line came back from Gatsby on 2026-12-24 (it had absorbed apply-agent on 2026-12-23).
 - **Fast turnaround.** Small, one-off tasks get handled on the spot, not deferred.
 
-## Built-in skill
+## Built-in skills
 
 - `termux-ssh` — operate the Android phone over SSH (Termux): connecting, transferring and verifying files, and the pitfalls list (Termux being frozen, shifting phone IP, Chinese/space paths, Android sandbox limits)
+- `apply-writing` — application copy for biddings and job applications: templates, tone per engagement type, and a mechanical red-line check
+- `teaching-jobs` — vocational and private university teaching posts whose hiring skips a written exam; exam-based public-college batches are excluded wholesale
+
+Scripts under `scripts/` fetch and score postings (`job_fetch.py`), keep the funnel ledger (`ledger.py`), check application copy against platform rules (`copy_check.py`) and sanitize third-party job text before reading it (`posting_guard.py`).
 
 ## Constraints
 

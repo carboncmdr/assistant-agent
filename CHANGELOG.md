@@ -1,5 +1,11 @@
 # CHANGELOG
 
+### 变更（求职接单线从 social-agent 收回，2026-12-24）
+
+- **为什么改**：用户 2026-12-24 决定把 social-agent 的求职接单能力整套转回本项目——找岗筛岗、投递材料、漏斗归因、报价策略本是杂项活，该由团队多面手承接（该线 2026-09-08 移交 Gatsby、2026-12-23 随 apply-agent / Hopkins 并入 Gatsby，现再收回）；同日用户把 social-agent 的中文岗位名改回「社媒运营」。
+- **改了什么**：① 迁入两个 skill（`.pi/skills/apply-writing`、`.pi/skills/teaching-jobs`）与五个脚本（`scripts/job_fetch.py` / `ledger.py` / `copy_check.py` / `posting_guard.py` / `job_brief.py`）；② 私有业务数据整体搬到 `~/.dev/private/assistant-agent/docs/apply/`（本项目 `docs` 已是私有目录软链接，不改 .gitignore），private-links 清单删掉 `social-agent docs/apply` 一行；③ social-agent 转来的 14 条活跃 A 条目落进**本地敏感版** `TODO.local.md`（不进 git）的「求职接单线」节——这些条目含学历、投递与薪资细节，按隐私分流规矩不进公开 `TODO.md`；A12（LegalAgent 立项）因 Justin 已于 2026-12-10 除名而作废，不转；④ `AGENTS.md` 改写来历与工作原则，新增「求职接单线」节并补 skill / 脚本条目；⑤ 双语 README 的 Handoffs / 内置能力同步更新；⑥ 全局 `agents-registry.md`、carboncmdr 双语名册同批改（Gatsby = 社媒运营、求职接单线记在 Kit 名下）。
+- **回归风险**：中——私有数据路径已变（`~/.dev/private/social-agent/docs/apply` → `~/.dev/private/assistant-agent/docs/apply`），脚本默认路径 `docs/apply/...` 在项目根解析下照常工作；social-agent 侧的 skill / 脚本清单与 TODO 需它自己同步清理（已委派），其它项目若硬编码旧私有路径会断（已搜过本仓库无残留）。
+
 ### 变更（卸载 language-partner skill，2026-12-24）
 
 - **为什么改**：用户 2026-12-24 要求卸载本项目自带的 `language-partner`（找语伴方案库）skill。
