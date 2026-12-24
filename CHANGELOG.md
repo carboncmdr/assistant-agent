@@ -1,5 +1,11 @@
 # CHANGELOG
 
+### 新增（apply-writing / teaching-jobs 两个项目级 skill 与求职脚本，2026-12-24）
+
+- **为什么改**：把投递文案生成（接单投标 + 正式求职）与免笔试院校教师岗筛选两条流程沉淀为项目级 skill，配套脚本把红线自检、台账口径、岗位文本清洗与四平台岗位抓取固化成代码。
+- **改了什么**：① 新增 `.pi/skills/apply-writing/`（SKILL.md + 6 份 references：申请信 / 提案 / 求职侧模板、谈单话术、独立评审模板）；② 新增 `.pi/skills/teaching-jobs/`（SKILL.md + 渠道清单 `sources.md`、院校报名系统入口排查 `gdsdxy-entry.md`）；③ 新增 `scripts/` 五个脚本：`copy_check.py`（文案红线自检）、`ledger.py`（投递台账口径与报表）、`posting_guard.py`（岗位文本完整性门 / 指令注入清洗）、`job_fetch.py`（四平台岗位抓取与评分）、`job_brief.py`（旧版多通道简报，仅作历史参考）；④ `.commit-cache.md` 补一条预检审计与敏感扫描白名单条目（用户 2026-12-24 当轮确认相关个人状况类内容可公开）。
+- **回归风险**：低——纯新增 skill 与脚本，不改现有规则、扩展与流水线；脚本读写均在 `docs/apply/`（已 gitignore 的私有目录）。
+
 ### 变更（卸载 language-partner skill，2026-12-24）
 
 - **为什么改**：用户 2026-12-24 要求卸载本项目自带的 `language-partner`（找语伴方案库）skill。
