@@ -24,9 +24,8 @@ The team's generalist — picks up and handles almost anything:
 - **Handoffs.** Work intake / job hunting — gig & job hunting, applications — belongs entirely to Gatsby (social-agent, whose Chinese name is 「社交智能体」; it absorbed apply-agent on 2026-12-23).
 - **Fast turnaround.** Small, one-off tasks get handled on the spot, not deferred.
 
-## Built-in skills
+## Built-in skill
 
-- `language-partner` — find a real-human language exchange partner (tandem): where to look, how to reach out, safety notes
 - `termux-ssh` — operate the Android phone over SSH (Termux): connecting, transferring and verifying files, and the pitfalls list (Termux being frozen, shifting phone IP, Chinese/space paths, Android sandbox limits)
 
 ## Constraints
