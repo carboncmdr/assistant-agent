@@ -3,7 +3,7 @@
 <img src="assets/logo.svg" width="640" alt="Kit logo" />
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Version](https://img.shields.io/badge/Version-1.1.5-blue)
+![Version](https://img.shields.io/badge/Version-1.1.6-blue)
 ![AI Agent](https://img.shields.io/badge/Type-AI%20Agent-FF1493)
 
 </div>
