@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [未发布]
+
+### 变更（agents-infra 去掉 ghostty 配置镜像，2026-12-28）
+
+- **为什么改**：用户 2026-12-28 决定 ghostty 项目不再维护（已从名册与全局 registry 删除），其配置不必再进 agents-infra 的 apps 镜像，有 light-cmux 就够了。
+- **改了什么**：`AGENTS.md` 中 agents-infra 的「配置文件备份」与「agents-infra」两条描述同步改写——apps 只镜像 light-cmux（配置目录为 cmux）的 `cmux/cmux.json` 与 `cmux/config.ghostty`，ghostty 配置不再镜像；版本引用同步为现行版本 v2.4.2。
+- **影响**：仅规则描述，不涉代码与版本号。
+
 ## [1.1.6] - 2026-12-25
 
 ### 新增（`scripts/gdsdxy_watch.py`：招聘公告巡检 + 飞书推送）
