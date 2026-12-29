@@ -79,7 +79,7 @@
 - **描述语不用再问用户，直接写（2026-10-31 修订）**：名册是 registry 的公开镜像，registry 改了什么名册就同批改成什么，**不用征询、不用等确认**。描述语由我按仓库实际情况直接撰写：一句话说清「它是什么 / 解决什么问题」，不夸大、不写与仓库无关的内容、不泄露个人信息与凭证。
   - 用户原话（2026-10-31）：「carboncmdr公开名册必须实时同步全局注册表，这个不用问，下次自动同步。」因此**私有仓库也照常列进名册**，不再默认豁免（旧规矩「私有仓库默认放空不写」作废）。
   - **例外**：用户对某个**具体仓库**有过专项指示的，从其指示。**目前没有例外**——`NewsScoreStudy` 已于 2026-10-31 按用户要求从名册与全局子项目映射表中同时移除（用户原话：「先从名册中移除」，且两处内容必须一致），所以 allowlist 也清空了。
-- **工具强制**：pi 端扩展 `~/.pi/agent/extensions/roster-sync-guard.ts`——写到 registry 后立即比对并当场插话；每轮收尾（`agent_settled`）在 Kit 会话里再兜底提醒一次。规则原文见全局 `~/.pi/agent/docs/agents-registry.md`「名册同步」节。
+- **工具强制**：pi 端扩展 `~/.pi/agent/extensions/roster-sync-guard.ts`——写到 registry 后立即比对并当场插话；改的是非 Kit 会话时，在**它自己的 session-tree 内**新开 `pi -n Kit` 子会话接手（不打扰其它 Kit 会话，2026-12-29 用户定）。规则原文见全局 `~/.pi/agent/docs/agents-registry.md`「名册同步」节。
 
 - **carboncmdr**（`/Users/xhq/Developer/carboncmdr`，2026-12-15 本地目录随账号改名）：用户的 GitHub 个人主页仓库（github.com/carboncmdr/carboncmdr，README 中英双语 + 拟人名 Kit 署名）；2026-10-17 挂上 `AGENTS.md` 软链接与 `.pi` 链接（`.pi` 于 2026-10-30 由软链接改为真实目录 + `settings.json` 资源引用；两项均随仓库提交）
 - **ark-key-pool**（`/Users/xhq/Developer/ark-key-pool`）：pi 的火山方舟 Agent Plan 多 Key 自动切换扩展（两个不同账号的 Key 组成池，额度耗尽 / Key 失效时自动切下一个；冷却状态跨进程共享；`install.sh` 部署到 `~/.pi/agent/extensions/`）；2026-10-22 建立，由 Kit 负责，挂 `AGENTS.md` 软链接与 `.pi` 链接（`.pi` 于 2026-10-30 改为真实目录 + 资源引用，随仓库提交）；已开源 github.com/carboncmdr/ark-key-pool（2026-10-22，v0.1.0）
