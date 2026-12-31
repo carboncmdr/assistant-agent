@@ -11,12 +11,13 @@
            2. 占位符残留（XXXX 元、待定价、[姓名] 之类）——加 --final 时必判；
            3. 手机号 / 身份证 / 银行卡号（误把真实联系方式写进对外文案）；
            4. 渠道字数超出上限或低于下限——加 --final 时必判。
-  ⚠ warn  5. 「精通 / 熟练掌握」式自评；
-           6. 禁用开场与套话（求内推、我对这个职位很感兴趣、期待您的回复…）；
-           7. 中文语境用了英文标点（, . : ? !）；
-           8. 正文里出现邮箱 / 微信号 / QQ（确认是否必要，能放平台表单就放表单）；
-           9. 缺少模板版本号（加 --require-version 时升为 fail）；
-          10. 字数不在建议区间（未加 --final 时只提醒）。
+  ⚠ warn  5. 自曝弱点（零基础 / 没有生产经验 / 不熟悉 / 口语需练…）——加 --final 时升为 fail；
+           6. 「精通 / 熟练掌握」式自评；
+           7. 禁用开场与套话（求内推、我对这个职位很感兴趣、期待您的回复…）；
+           8. 中文语境用了英文标点（, . : ? !）；
+           9. 正文里出现邮箱 / 微信号 / QQ（确认是否必要，能放平台表单就放表单）；
+          10. 缺少模板版本号（加 --require-version 时升为 fail）；
+          11. 字数不在建议区间（未加 --final 时只提醒）。
 
 用法：
   python3 scripts/copy_check.py --in tmp/draft.md --channel dm --require-version
@@ -58,6 +59,14 @@ PLACEHOLDER_RE = re.compile(
     r"|\[(?:姓名|名字|公司|岗位|职位|日期|时间|联系方式|邮箱|电话|城市|渠道|待填|待定|待补|待确认)\]"
 )
 SELF_PRAISE_RE = re.compile(r"精通|熟练掌握|深入了解|深入理解|经验丰富|行业专家|顶尖")
+# 自曝弱点：对方只关心你能带来什么价值，不关心你不会什么（2026-12-31 用户立）
+WEAKNESS_RE = re.compile(
+    r"零基础|没有基础|无基础|没有生产项目经验|无生产项目经验|没有生产经验|无生产经验"
+    r"|不熟悉|不太熟悉|不擅长|缺乏经验|经验不足|经验欠缺|有待提高|有待提升"
+    r"|口语需练|口语需要多练|需要多练|从零学起|愿意学起"
+    r"|no foundation|no production experience|lack (?:of )?experience|needs practice"
+    r"|not familiar with|will not claim|still learning|I have not (?:shipped|used|learned)"
+)
 CLICHE_RE = re.compile(
     r"求内推|我对(?:这个|该)(?:职位|岗位)很感兴趣|对这个职位很感兴趣|对该职位很感兴趣"
     r"|期待您的回复|百忙之中|希望能?给我一个机会|不胜感激|贵司(?:的)?青睐"
@@ -142,7 +151,15 @@ def check(text: str, channel: str, final: bool, require_version: bool,
     for line, hit, excerpt in collect(text, BANK_CARD_RE):
         findings.append(Finding("fail", "bank_card", "正文出现疑似银行卡号", line, excerpt))
 
-    # 5. 自评
+    # 5. 自曝弱点（投出文案只写会什么、能带来什么价值）
+    for line, hit, excerpt in collect(text, WEAKNESS_RE):
+        findings.append(Finding(
+            "fail" if final else "warn", "weakness",
+            f"出现「{hit}」式自曝弱点——对外文案只写会什么、能带来什么价值，够不上的直接不提",
+            line, excerpt,
+        ))
+
+    # 6. 自评
     for line, hit, excerpt in collect(text, SELF_PRAISE_RE):
         findings.append(Finding(
             "warn", "self_praise",

@@ -2,6 +2,13 @@
 
 ## [未发布]
 
+### 新增（对外文案只写会什么：copy_check 增「自曝弱点」红线 + apply-writing 口径，2026-12-31）
+
+- **为什么改**：用户 2026-12-31 指出投递文案里「零基础 / 没有生产经验」这类自曝短板的写法没必要——对方只关心你能带来什么价值，不关心你不会什么。原先「诚实边界如实写」的做法在文案层面反着用了：弱点该留在内部判断，不该出现在投出文字里。
+- **改了什么**：① `scripts/copy_check.py` 新增 `WEAKNESS_RE` 检测（零基础 / 没有（生产项目）经验 / 不熟悉 / 不擅长 / 口语需练 / 从零学起 / no foundation / no production experience / will not claim 等中英表述），草稿阶段记 warn、`--final` 升为 fail；docstring 的检查项清单同步更新。② `.pi/skills/apply-writing/SKILL.md` 人审清单新增一条：只写会什么、能带来什么价值，不自曝弱点，够不上的技能直接不提。③ `.pi/skills/apply-writing/references/job-apply.md` 红线新增同款条目，并写明弱点只留在 `profile-facts.md` 与申请理由文档的匹配度自检表里。
+- **验证**：`py_compile` 通过；用含「零基础 / 没有生产经验」的样例文本自测命中（warn→`--final` fail），用纯正向文案自测零命中；本项目当次投递材料（电鸭人才库 745 中英两版）在新规则下 0 红线 0 提醒。
+- **回归风险**：低——纯新增检测项，不改既有规则；唯一需要注意的是「不会」这类通用词未纳入正则，避免把「不会因为…」误判成自曝弱点。
+
 ### 变更（agents-infra 去掉 ghostty 配置镜像，2026-12-28）
 
 - **为什么改**：用户 2026-12-28 决定 ghostty 项目不再维护（已从名册与全局 registry 删除），其配置不必再进 agents-infra 的 apps 镜像，有 light-cmux 就够了。
